@@ -10,9 +10,9 @@ from typepy.type import AbstractType
 
 
 TYPE_HINT_FROM_HEADER_RULES = {
-    re.compile("[ -_]text$", re.IGNORECASE): String,
-    re.compile("[ -_]integer$", re.IGNORECASE): Integer,
-    re.compile("[ -_]real$", re.IGNORECASE): RealNumber,
+    re.compile("[ _-]text$", re.IGNORECASE): String,
+    re.compile("[ _-]integer$", re.IGNORECASE): Integer,
+    re.compile("[ _-]real$", re.IGNORECASE): RealNumber,
 }
 
 _to_type_hint = {

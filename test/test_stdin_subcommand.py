@@ -70,6 +70,19 @@ class Test_stdin_subcommand:
             assert tbldata.headers == ["a text", "b integer", "c real"]
             assert tbldata.rows == [("1", 1, 1.1), ("2", 2, 1.2), ("3", 3, 1.3)]
 
+    def test_type_hints_require_a_separator(self):
+        runner = CliRunner()
+        with runner.isolated_filesystem():
+            result = runner.invoke(
+                cmd, ["--type-hint-header", "-o", self.db_path, "stdin", "csv"],
+                input="context,code_text,year-TEXT,amount real\n42,42,42,4.5\n",
+            )
+            assert result.exit_code == ExitCode.SUCCESS
+            con = SimpleSQLite(self.db_path, "r")
+            names = set(con.fetch_table_names()) - {SourceInfo.get_table_name()}
+            table = con.select_as_tabledata(names.pop())
+            assert table.rows == [(42, "42", "42", 4.5)]
+
     def test_smoke_max_workers(self):
         runner = CliRunner()
 
